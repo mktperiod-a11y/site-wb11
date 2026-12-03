@@ -2,7 +2,8 @@ import { test } from 'node:test';
 import assert from 'node:assert';
 import { execFileSync } from 'node:child_process';
 import { readFileSync, readdirSync } from 'node:fs';
-import { score } from '../scripts/lib/score.mjs';
+import { parts } from '../scripts/lib/score.mjs';
+const score = (a, ref) => parts({ mobileUrl: 'x' }, null, a, ref).total;
 
 test('적은 평가 수는 보정된다', () => {
   const few = score({ rating: 5, ratingCount: 2, updated: '2026-01-01', minOs: '15.0' }, '2026-01-02');

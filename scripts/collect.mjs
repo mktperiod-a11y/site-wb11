@@ -39,6 +39,24 @@ for (const v of vendors.filter((x) => x.iosAppId)) {
   }
 }
 
+const prevPlay = await read('data/play.json', { apps: {} });
+const play = { ...prevPlay.apps };
+for (const v of vendors.filter((x) => x.playId)) {
+  try {
+    const res = await fetch(`https://play.google.com/store/apps/details?id=${v.playId}&hl=ko&gl=KR`, { headers: { 'accept-language': 'ko-KR' } });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const h = await res.text();
+    const rating = Number(h.match(/"ratingValue":"([\d.]+)"/)?.[1] ?? NaN);
+    const ratingCount = Number(h.match(/"ratingCount":"(\d+)"/)?.[1] ?? 0);
+    const installs = Number((h.match(/"([\d,]+)\+"/)?.[1] ?? '0').replaceAll(',', ''));
+    const up = h.match(/업데이트 날짜<\/div><div[^>]*>(\d{4})\. (\d{1,2})\. (\d{1,2})\./);
+    if (!installs && Number.isNaN(rating)) throw new Error('값 없음');
+    play[v.id] = { rating: Number.isNaN(rating) ? null : Math.round(rating * 100) / 100, ratingCount, installs,
+      updated: up ? `${up[1]}-${up[2].padStart(2, '0')}-${up[3].padStart(2, '0')}` : play[v.id]?.updated ?? null, collectedAt: today };
+    ok++;
+  } catch (e) { fail++; console.warn(`${v.id} play: 수집 실패, 지난 값 유지 (${e.message})`); }
+}
+await writeFile('data/play.json', JSON.stringify({ collectedAt: today, source: 'Google Play 공개 페이지 (KR)', apps: play }, null, 1) + '\n');
 await writeFile('data/appstore.json', JSON.stringify({ collectedAt: today, source: 'App Store 조회 API (KR)', apps }, null, 1) + '\n');
 await writeFile('data/versions.json', JSON.stringify(versions, null, 1) + '\n');
 console.log(`수집 ${ok}곳, 실패 ${fail}곳`);

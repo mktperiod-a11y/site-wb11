@@ -5,7 +5,9 @@
   "url": "https://new.ondisk.co.kr/",
   "mobileUrl": "https://m.ondisk.co.kr/",
   "iosAppId": "1536892993",
-  "color": "#2563eb"
+  "color": "#2563eb",
+  "playId": "com.ondisk.mobile4v18M",
+  "go": null
  },
  {
   "id": "kdisk",
@@ -13,7 +15,9 @@
   "url": "https://kdisk.co.kr/",
   "mobileUrl": "https://m.kdisk.co.kr/",
   "iosAppId": "1492405942",
-  "color": "#e11d48"
+  "color": "#e11d48",
+  "playId": "com.kdisk.mobileapp5",
+  "go": null
  },
  {
   "id": "filebogo",
@@ -21,7 +25,9 @@
   "url": "https://www.filebogo.com/",
   "mobileUrl": "https://m.filebogo.com/",
   "iosAppId": "6766728476",
-  "color": "#0eaa6b"
+  "color": "#0eaa6b",
+  "playId": "com.winpeople.filebogo",
+  "go": null
  },
  {
   "id": "yesfile",
@@ -29,7 +35,9 @@
   "url": "https://www.yesfile.com/",
   "mobileUrl": "https://m.yesfile.com/",
   "iosAppId": "562793918",
-  "color": "#ff6714"
+  "color": "#ff6714",
+  "playId": "com.mnt.aos.yesfile.shortcuts",
+  "go": null
  },
  {
   "id": "wedisk",
@@ -37,7 +45,9 @@
   "url": "https://www.wedisk.co.kr/",
   "mobileUrl": "https://m.wedisk.co.kr/",
   "iosAppId": null,
-  "color": "#8100b8"
+  "color": "#8100b8",
+  "playId": null,
+  "go": null
  },
  {
   "id": "filenori",
@@ -45,7 +55,9 @@
   "url": "https://www.filenori.com/",
   "mobileUrl": "https://m.filenori.com/",
   "iosAppId": null,
-  "color": "#14a1ff"
+  "color": "#14a1ff",
+  "playId": "com.FNoriShopGo",
+  "go": null
  },
  {
   "id": "filekuki",
@@ -53,7 +65,9 @@
   "url": "https://www.filekuki.com/",
   "mobileUrl": "https://m.filekuki.com/",
   "iosAppId": null,
-  "color": "#6d8e0b"
+  "color": "#6d8e0b",
+  "playId": "com.filekukiv6",
+  "go": null
  },
  {
   "id": "filesun",
@@ -61,7 +75,9 @@
   "url": "https://www.filesun.com/",
   "mobileUrl": "https://m.filesun.com/",
   "iosAppId": null,
-  "color": "#c69010"
+  "color": "#c69010",
+  "playId": "com.is.filesun.version4",
+  "go": null
  },
  {
   "id": "filejo",
@@ -69,7 +85,9 @@
   "url": "https://www.filejo.com/main/",
   "mobileUrl": "https://m.filejo.com/",
   "iosAppId": "1207126155",
-  "color": "#0d9488"
+  "color": "#0d9488",
+  "playId": "com.funbox.jlsco",
+  "go": null
  },
  {
   "id": "filemong",
@@ -77,7 +95,9 @@
   "url": "https://filemong.com/",
   "mobileUrl": null,
   "iosAppId": null,
-  "color": "#ff14d0"
+  "color": "#ff14d0",
+  "playId": "com.me.filemong",
+  "go": null
  },
  {
   "id": "tple",
@@ -85,7 +105,9 @@
   "url": "https://www.tple.co.kr/",
   "mobileUrl": null,
   "iosAppId": null,
-  "color": "#0000f5"
+  "color": "#0000f5",
+  "playId": "kr.co.tple.downapp",
+  "go": null
  },
  {
   "id": "filemaru",
@@ -93,7 +115,9 @@
   "url": "https://www.filemaru.com/",
   "mobileUrl": null,
   "iosAppId": "1640598483",
-  "color": "#dc14ff"
+  "color": "#dc14ff",
+  "playId": "com.mideak.fmav7",
+  "go": null
  },
  {
   "id": "ssadafile",
@@ -101,7 +125,9 @@
   "url": "https://ssadafile.com/",
   "mobileUrl": null,
   "iosAppId": null,
-  "color": "#00b800"
+  "color": "#00b800",
+  "playId": "com.ssadafile.app.ssadafilev1",
+  "go": null
  },
  {
   "id": "filecity",
@@ -109,7 +135,9 @@
   "url": "https://www.filecity.co.kr/",
   "mobileUrl": null,
   "iosAppId": "6514282151",
-  "color": "#003d99"
+  "color": "#003d99",
+  "playId": "kr.co.filecity.filecity_mobile_flutter_google2",
+  "go": null
  },
  {
   "id": "todisk",
@@ -117,7 +145,9 @@
   "url": "https://www.todisk.com/",
   "mobileUrl": null,
   "iosAppId": null,
-  "color": "#aa0e9a"
+  "color": "#aa0e9a",
+  "playId": "com.todisk.aosdown",
+  "go": null
  },
  {
   "id": "filestar",
@@ -125,7 +155,9 @@
   "url": "https://filestar.co.kr/",
   "mobileUrl": "https://m.filestar.co.kr/mobile/",
   "iosAppId": null,
-  "color": "#8e0b60"
+  "color": "#8e0b60",
+  "playId": "com.me.filestar2",
+  "go": null
  },
  {
   "id": "geniefile",
@@ -133,7 +165,9 @@
   "url": "https://geniefile.com/",
   "mobileUrl": null,
   "iosAppId": null,
-  "color": "#ff1420"
+  "color": "#ff1420",
+  "playId": "com.geniefilev2",
+  "go": null
  },
  {
   "id": "bigfile",
@@ -141,6 +175,8 @@
   "url": "https://www.bigfile.co.kr/",
   "mobileUrl": null,
   "iosAppId": "1577712260",
-  "color": "#0891b2"
+  "color": "#0891b2",
+  "playId": "kr.service.bigplay",
+  "go": null
  }
 ]
