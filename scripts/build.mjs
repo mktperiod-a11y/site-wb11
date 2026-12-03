@@ -22,10 +22,14 @@ const n = (x) => x.toLocaleString('ko-KR');
 const inst = (x) => (x >= 1e6 ? `${x / 1e6 * 100}만` : x >= 1e4 ? `${x / 1e4}만` : n(x)) + '+';
 const josa = (w, a, b) => ((w.charCodeAt(w.length - 1) - 0xac00) % 28 ? a : b);
 
-const list = vendors
+const list0 = vendors
   .map((v) => ({ ...v, play: play[v.id], ios: ios[v.id], p: parts(v, play[v.id], ios[v.id], ref) }))
-  .sort((a, b) => b.p.total - a.p.total || b.p.cnt - a.p.cnt)
-  .map((v, i) => ({ ...v, rank: i + 1 }));
+const list = list0;
+const ed = await read('data/editorial.json');
+const pos = Object.fromEntries(ed.order.map((x, i) => [x.id, i]));
+const cmt = Object.fromEntries(ed.order.map((x) => [x.id, x]));
+list.sort((a, b) => (pos[a.id] ?? 999) - (pos[b.id] ?? 999));
+list.forEach((v, i) => { v.rank = i + 1; v.ed = cmt[v.id] || {}; });
 
 // 데이터에서 나온 문장만 쓴다
 function fit(v) {
@@ -48,14 +52,14 @@ function why(v) {
 }
 const devTags = (d) => [['PC', d.pc], ['모바일웹', d.web], ['안드로이드', d.android], ['아이폰', d.ios]]
   .map(([t, on]) => `<span class="tag${on ? '' : ' off'}">${t}</span>`).join('');
-const icon = (v, s = 56) => existsSync(`src/icon/${v.id}.webp`)
-  ? `<img class="ic" src="/icon/${v.id}.webp" width="${s}" height="${s}" alt="${esc(v.name)} 로고" loading="lazy">`
+const icon = (v, s = 56) => existsSync(`src/logo/${v.id}.png`)
+  ? `<img class="ic" src="/logo/${v.id}.png" width="${s}" height="${s}" alt="${esc(v.name)} 로고" loading="lazy">`
   : `<span class="ic ph" aria-hidden="true">${esc(v.name[0])}</span>`;
 const go = (v, cls = 'go', label = '사이트 바로가기') => `<a class="${cls}" href="/go/${v.id}/" rel="nofollow sponsored" target="_blank">${label} ›</a>`;
 
 function page({ path, title, desc, body, crumbs = [], ld = [], noindex = false, head = '' }) {
   const url = BASE + path;
-  const nav = [['/', '웹하드 순위'], ['/guide/', '고르는 법'], ['/method/', '순위 기준']];
+  const nav = [['/', '웹하드 순위'], ['/guide/', '고르는 법'], ['/method/', '선정 기준']];
   const bc = crumbs.length ? `<nav class="bc" aria-label="위치"><a href="/">홈</a>${crumbs.map((t) => ` › ${esc(t)}`).join('')}</nav>` : '';
   return `<!DOCTYPE html>
 <html lang="ko">
@@ -85,7 +89,7 @@ ${bc}
 ${body}
 </main>
 <footer class="foot"><div class="wrap">
-<p>순위 자료: Google Play·App Store 한국 스토어 공개 정보, ${dot(ref)} 수집. 바로가기에는 제휴 링크가 포함될 수 있으며, 제휴 여부는 순위 점수에 반영하지 않습니다.</p>
+<p>순위 자료: Google Play·App Store 한국 스토어 공개 정보, ${dot(ref)} 수집. 순위는 편집부 자체 선정이며, 바로가기에는 제휴 링크가 포함될 수 있습니다.</p>
 <p>저작권이 있는 자료는 권리자와 제휴된 콘텐츠만 이용하세요.</p>
 </div></footer>
 </body>
@@ -94,16 +98,26 @@ ${body}
 }
 
 // ---------- 홈 ----------
-const card = (v) => `<li class="card${v.rank <= 3 ? ' top' : ''}">
-<div class="head"><span class="rk">${v.rank}<small>위</small></span>${icon(v)}
-<div class="nm"><h3><a href="/review/${v.id}/">${esc(v.name)}</a></h3><div class="tags">${devTags(v.p.devices)}</div></div>
-<div class="sc"><b>${v.p.total}</b><span>/100</span></div></div>
-<dl class="info">
-<div><dt>이런 분께</dt><dd>${fit(v)}</dd></div>
-<div><dt>근거</dt><dd>${why(v)}</dd></div>
-</dl>
-<div class="acts">${go(v)}<a class="more" href="/review/${v.id}/">점수 자세히</a></div>
+const card = (v) => `<li class="row">
+<span class="rk">${v.rank}</span>${icon(v, 48)}
+<div class="nm"><h3><a href="/review/${v.id}/">${esc(v.name)}</a></h3><p>${esc(v.ed.comment || '')}</p>
+<div class="tags">${devTags(v.p.devices)}</div></div>
+${go(v, 'go', '바로가기')}
 </li>`;
+const champ = (v) => `<section class="champ" aria-labelledby="h-1">
+<p class="crown">${esc(v.ed.pick || '편집부 1위')}</p>
+<div class="cbody">${icon(v, 112)}<div>
+<h2 id="h-1"><span>1위</span> ${esc(v.name)}</h2>
+<p class="cc">${esc(v.ed.comment || '')}</p>
+<div class="tags">${devTags(v.p.devices)}</div></div></div>
+<dl class="kpi">
+<div><dt>두 스토어 평균</dt><dd>★ ${v.p.raw ? v.p.raw.toFixed(2) : '-'}</dd></div>
+<div><dt>평가 수</dt><dd>${n(v.p.cnt)}건</dd></div>
+<div><dt>안드로이드 설치</dt><dd>${v.play?.installs ? inst(v.play.installs) : '-'}</dd></div>
+<div><dt>최근 업데이트</dt><dd>${v.p.last === Infinity ? '-' : Math.round(v.p.last) + '일 전'}</dd></div>
+</dl>
+${go(v, 'go big', `${esc(v.name)} 바로가기`)}
+</section>`;
 
 const top = list[0];
 const byUsers = [...list].sort((a, b) => (b.play?.installs || 0) - (a.play?.installs || 0) || b.p.cnt - a.p.cnt)[0];
@@ -121,35 +135,36 @@ const picks = [
   ['관리가 활발한 곳', fresh, `앱 업데이트가 가장 최근입니다(${Math.round(fresh.p.last)}일 전).`],
 ];
 const homeFaq = [
-  ['웹하드 순위는 어떤 기준인가요?', `Google Play와 App Store에 공개된 평점·평가 수·설치 수·업데이트 날짜, 그리고 PC·모바일·안드로이드·아이폰 지원 여부로 100점 만점 점수를 매깁니다. 제휴 여부와 가입 혜택은 점수에 넣지 않습니다.`],
-  ['평점이 높은데 순위가 낮은 곳은 왜 그런가요?', `평가 수가 적으면 평점을 평균 쪽으로 당겨 계산합니다. 평가 20건의 ★4.9보다 평가 1만 건의 ★4.7이 더 믿을 만하다고 보기 때문입니다.`],
+  ['웹하드 순위는 누가 정하나요?', `편집부가 정합니다. 두 스토어의 평점·평가 수·설치 수·업데이트 날짜와 기기 지원 범위를 참고하되, 수치만으로 줄을 세우지는 않습니다. 참고 지표는 업체별 페이지에서 모두 볼 수 있습니다.`],
+  ['평점이 높은데 순위가 낮은 곳은 왜 그런가요?', `평가 수가 적으면 평점만 보고 판단하지 않습니다. 평가 20건의 ★4.9보다 평가 1만 건의 ★4.7을 더 믿을 만하다고 봅니다.`],
   ['앱이 없는 웹하드는 쓰기 불편한가요?', `${noApp.map((v) => v.name).join(', ')}처럼 스토어 앱이 확인되지 않은 곳은 PC 프로그램과 모바일 웹으로 이용합니다. 휴대폰으로 자주 본다면 앱이 있는 곳이 편합니다.`],
-  ['순위는 얼마나 자주 바뀌나요?', '매주 월요일 스토어 정보를 다시 받아 점수를 계산합니다. 수집에 실패한 항목은 지난 값을 그대로 씁니다.'],
+  ['순위는 얼마나 자주 바뀌나요?', '스토어 수치는 매주 월요일 다시 받고, 순위는 편집부가 매달 검토합니다.'],
   ['노제휴 웹하드는 왜 없나요?', '저작권 제휴가 확인되지 않은 곳은 다루지 않습니다. 이용 중 불법 자료로 의심되는 파일은 받지 말고 신고하세요.'],
 ];
-const homeTitle = `웹하드 순위 ${Y}년 ${M}월 | 앱 평점·설치 수로 본 P2P 사이트 추천`;
+const homeTitle = `웹하드 순위 ${Y}년 ${M}월 | 편집부가 고른 P2P 사이트 추천`;
 const home = page({
   path: '/',
   title: homeTitle,
-  desc: `웹하드 ${list.length}곳을 Google Play·App Store 평점과 설치 수, 앱 관리, 기기 지원으로 점수 매긴 ${Y}년 ${M}월 순위입니다. 용도별 추천과 비교표를 함께 정리했습니다.`,
+  desc: `편집부가 웹하드 ${list.length}곳을 비교해 고른 ${Y}년 ${M}월 순위입니다. 1위 ${top.name}을 비롯해 두 스토어 평점·설치 수·기기 지원을 함께 정리했습니다.`,
   ld: [{ '@context': 'https://schema.org', '@type': 'ItemList', name: homeTitle, dateModified: ref,
     itemListElement: list.map((v) => ({ '@type': 'ListItem', position: v.rank, name: v.name, url: `${BASE}/review/${v.id}/` })) },
   { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: homeFaq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }],
   body: `<section class="hero">
-<p class="chip">${dot(ref)} 스토어 수치 반영</p>
+<p class="chip">편집부 선정 · ${dot(ref)}</p>
 <h1>웹하드 순위 ${Y}년 ${M}월</h1>
-<p class="lead">광고 문구 대신 숫자로 골랐습니다. 안드로이드와 아이폰 스토어에 쌓인 평가 ${n(list.reduce((t, v) => t + v.p.cnt, 0))}건과 설치 수, 앱 업데이트 기록을 합쳐 웹하드 ${list.length}곳의 점수를 냈습니다.</p>
+<p class="lead">편집부가 웹하드 ${list.length}곳을 직접 비교해 고른 순위입니다. 안드로이드·아이폰 스토어에 쌓인 평가 ${n(list.reduce((t, v) => t + v.p.cnt, 0))}건과 앱 관리 상태를 함께 살폈습니다.</p>
 </section>
-<section aria-labelledby="h-rank"><h2 id="h-rank" class="sr">웹하드 순위</h2>
-<ol class="list">${list.map(card).join('\n')}</ol>
-<p class="note">점수 = 통합 평점 45 + 이용자 규모 25 + 앱 관리 15 + 기기 지원 15. <a href="/method/">계산 방법</a></p>
+${champ(top)}
+<section aria-labelledby="h-rank"><h2 id="h-rank">2위부터</h2>
+<ol class="rows" start="2">${list.slice(1).map(card).join('\n')}</ol>
+<p class="note">순위는 편집부가 정했습니다. 판단에 참고한 스토어 수치와 기준은 <a href="/method/">선정 기준</a>에 공개합니다.</p>
 </section>
 <section aria-labelledby="h-pick"><h2 id="h-pick">용도별로 고르면</h2>
 <ul class="picks">${picks.map(([t, v, s]) => `<li><span class="pt">${t}</span><a href="/review/${v.id}/">${icon(v, 36)}<b>${esc(v.name)}</b></a><p>${s}</p>${go(v, 'go sm', '바로가기')}</li>`).join('')}</ul>
 </section>
 <section aria-labelledby="h-sum"><h2 id="h-sum">이번 달 요약</h2>
 <ul class="facts">
-<li>1위 <b>${esc(top.name)}</b>${josa(top.name, '은', '는')} ${top.p.total}점입니다. ${why(top)}.</li>
+<li>편집부 1위는 <b>${esc(top.name)}</b>입니다. ${why(top)}.</li>
 <li>두 스토어 모두 앱이 있는 곳은 ${both.length}곳(${both.map((v) => v.name).join(', ')})뿐입니다. 나머지는 아이폰에서 모바일 웹으로 이용합니다.</li>
 ${stale.length ? `<li>${stale.map((v) => v.name).join(', ')}${josa(stale.at(-1).name, '은', '는')} 앱 업데이트가 1년 넘게 없어 관리 점수가 0점입니다.</li>` : ''}
 ${noApp.length ? `<li>${noApp.map((v) => v.name).join(', ')}${josa(noApp.at(-1).name, '은', '는')} 스토어 앱이 확인되지 않았습니다.</li>` : ''}
@@ -160,7 +175,7 @@ ${noApp.length ? `<li>${noApp.map((v) => v.name).join(', ')}${josa(noApp.at(-1).
 <p class="note">아이폰에서 평점이 크게 낮다면 아이폰 앱보다 모바일 웹이 나을 수 있습니다.</p></section>
 <section aria-labelledby="h-tbl"><h2 id="h-tbl">웹하드 비교표</h2>
 <div class="tbl"><table>
-<thead><tr><th scope="col">순위</th><th scope="col">웹하드</th><th scope="col">점수</th><th scope="col">평균 평점</th><th scope="col">평가 수</th><th scope="col">안드로이드 설치</th><th scope="col">아이폰 앱</th></tr></thead>
+<thead><tr><th scope="col">순위</th><th scope="col">웹하드</th><th scope="col">참고 점수</th><th scope="col">평균 평점</th><th scope="col">평가 수</th><th scope="col">안드로이드 설치</th><th scope="col">아이폰 앱</th></tr></thead>
 <tbody>${list.map((v) => `<tr><td>${v.rank}</td><th scope="row"><a href="/review/${v.id}/">${esc(v.name)}</a></th><td>${v.p.total}</td><td>${v.p.raw ? v.p.raw.toFixed(2) : '-'}</td><td>${v.p.cnt ? n(v.p.cnt) : '-'}</td><td>${v.play?.installs ? inst(v.play.installs) : '-'}</td><td>${v.ios ? '있음' : '-'}</td></tr>`).join('')}</tbody>
 </table></div></section>
 <section aria-labelledby="h-faq"><h2 id="h-faq">자주 묻는 질문</h2>
@@ -180,22 +195,22 @@ function review(v) {
   return page({
     path: `/review/${v.id}/`,
     title: `${v.name} 평점·순위 정리 - 웹하드 ${v.rank}위 (${Y}년 ${M}월)`,
-    desc: `${v.name}${josa(v.name, '은', '는')} ${Y}년 ${M}월 웹하드 순위 ${v.rank}위(${p.total}점)입니다. ${why(v)}. 스토어별 수치와 점수 내역을 정리했습니다.`,
+    desc: `${v.name}${josa(v.name, '은', '는')} ${Y}년 ${M}월 편집부 선정 웹하드 ${v.rank}위입니다. ${why(v)}. 스토어별 수치와 점수 내역을 정리했습니다.`,
     crumbs: [v.name],
     body: `<section class="hero rv">${icon(v, 72)}<div>
-<p class="chip">웹하드 순위 ${v.rank}위 · ${p.total}점</p>
+<p class="chip">편집부 선정 ${v.rank}위</p>
 <h1>${esc(v.name)} 평점과 순위</h1>
-<p class="lead">${fit(v)}께 맞는 곳입니다. ${why(v)}.</p>
+<p class="lead">${esc(v.ed.comment || '')}</p><p class="note">${why(v)}</p>
 <p>${go(v, 'btn', `${esc(v.name)} 바로가기`)}</p></div></section>
-<section><h2>점수 내역</h2><ul class="bars">${bars.map(([t, x, m]) => `<li><span>${t}</span><i class="b"><s class="${w(x, m)}"></s></i><b>${Math.round(x * 10) / 10}/${m}</b></li>`).join('')}</ul>
+<section><h2>참고 지표 (100점 환산 ${p.total}점)</h2><ul class="bars">${bars.map(([t, x, m]) => `<li><span>${t}</span><i class="b"><s class="${w(x, m)}"></s></i><b>${Math.round(x * 10) / 10}/${m}</b></li>`).join('')}</ul>
 <div class="tags">${devTags(p.devices)}</div></section>
 <section><h2>스토어별 수치</h2><div class="stores">
 ${store('안드로이드 (Google Play)', v.play, v.play ? `<div><dt>설치</dt><dd>${inst(v.play.installs)}</dd></div>` : '')}
 ${store('아이폰 (App Store)', v.ios, v.ios ? `<div><dt>최소 iOS</dt><dd>${esc(v.ios.minOs)}</dd></div>` : '')}
 </div><p class="note">${dot(ref)} 수집. 스토어 화면에 보이는 값과 시점에 따라 조금 다를 수 있습니다.</p></section>
-${cmp ? `<section><h2>${esc(cmp.name)}${josa(cmp.name, '과', '와')} 비교하면</h2><p>${esc(cmp.name)}${josa(cmp.name, '은', '는')} ${cmp.rank}위(${cmp.p.total}점)입니다. ${
+${cmp ? `<section><h2>${esc(cmp.name)}${josa(cmp.name, '과', '와')} 비교하면</h2><p>${esc(cmp.name)}${josa(cmp.name, '은', '는')} 편집부 ${cmp.rank}위입니다. ${
   cmp.p.raw && p.raw ? `평균 평점은 ${p.raw > cmp.p.raw ? esc(v.name) : esc(cmp.name)}${josa(p.raw > cmp.p.raw ? v.name : cmp.name, '이', '가')} 높고, ` : ''}설치 수는 ${(v.play?.installs || 0) >= (cmp.play?.installs || 0) ? esc(v.name) : esc(cmp.name)} 쪽이 같거나 많습니다. <a href="/review/${cmp.id}/">${esc(cmp.name)} 보기</a></p></section>` : ''}
-<section><h2>주변 순위</h2><ul class="mini">${near.map((o) => `<li><a href="/review/${o.id}/">${icon(o, 32)}${esc(o.name)} <span>${o.rank}위 · ${o.p.total}점</span></a></li>`).join('')}</ul></section>`,
+<section><h2>주변 순위</h2><ul class="mini">${near.map((o) => `<li><a href="/review/${o.id}/">${icon(o, 32)}${esc(o.name)} <span>${o.rank}위</span></a></li>`).join('')}</ul></section>`,
   });
 }
 
@@ -216,10 +231,10 @@ const guide = page({
 // ---------- 기준 ----------
 const method = page({
   path: '/method/',
-  title: '웹하드 순위 기준 - 통합 평점·이용자 규모·앱 관리·기기 지원',
+  title: '웹하드 순위 선정 기준 - 편집부가 보는 네 가지 지표',
   desc: '웹하드 순위 100점 계산 방법입니다. 두 스토어 평점을 평가 수로 합치는 방식, 설치 수 점수 구간, 업데이트 점수, 기기 지원 점수를 모두 공개합니다.',
-  crumbs: ['순위 기준'],
-  body: `<section class="hero"><h1>순위 기준</h1><p class="lead">누구나 스토어에서 다시 확인할 수 있는 값만 씁니다. 제휴 여부, 가입 혜택, 광고비는 점수에 넣지 않습니다.</p></section>
+  crumbs: ['선정 기준'],
+  body: `<section class="hero"><h1>선정 기준</h1><p class="lead">순위는 편집부가 정합니다. 판단할 때 아래 네 가지 스토어 지표를 참고하고, 업체별 페이지에 100점 환산 참고 점수로 공개합니다.</p></section>
 <section><h2>통합 평점 45점</h2><p>Google Play와 App Store 평점을 평가 수로 가중 평균합니다. 평가 수가 적으면 평점 3.5에 평가 50건을 미리 더해 평균 쪽으로 당깁니다.</p></section>
 <section><h2>이용자 규모 25점</h2><p>Google Play 설치 수 구간의 하한값을 로그로 환산합니다. 1만+ 0점, 10만+ 15점, 100만+ 25점.</p></section>
 <section><h2>앱 관리 15점</h2><p>두 스토어 중 가장 최근 업데이트 기준으로 60일 이내 15점, 180일 이내 11점, 1년 이내 6점, 그 이상 0점.</p></section>
