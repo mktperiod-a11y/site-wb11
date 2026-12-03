@@ -58,6 +58,8 @@ const icon = (v, s = 56) => existsSync(`src/logo/${v.id}.png`)
 const go = (v, cls = 'go', label = '사이트 바로가기') => `<a class="${cls}" href="/go/${v.id}/" rel="nofollow sponsored" target="_blank">${label} ›</a>`;
 
 function page({ path, title, desc, body, crumbs = [], ld = [], noindex = false, head = '' }) {
+  let band = '';
+  body = body.replace(/^\s*<section class="hero([^"]*)">([\s\S]*?)<\/section>/, (_, c, inner) => { band = `<section class="band${c}"><div class="wrap">${inner}</div></section>`; return ''; });
   const url = BASE + path;
   const nav = [['/', '웹하드 순위'], ['/guide/', '고르는 법'], ['/method/', '선정 기준']];
   const bc = crumbs.length ? `<nav class="bc" aria-label="위치"><a href="/">홈</a>${crumbs.map((t) => ` › ${esc(t)}`).join('')}</nav>` : '';
@@ -81,9 +83,10 @@ ${head}${ld.map((o) => `<script type="application/ld+json">${JSON.stringify(o).r
 </head>
 <body>
 <header class="top"><div class="wrap">
-<a class="brand" href="/"><span class="mark" aria-hidden="true"></span>웹하드 비교노트</a>
+<a class="brand" href="/"><span class="yr">${Y}</span>웹하드 비교노트 <small>편집부 선정 순위</small></a>
 <nav class="menu" aria-label="주 메뉴">${nav.map(([h, t]) => `<a href="${h}"${h === path ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</nav>
 </div></header>
+${band}
 <main class="wrap">
 ${bc}
 ${body}
@@ -98,11 +101,25 @@ ${body}
 }
 
 // ---------- 홈 ----------
+const tagsOf = (v) => {
+  const t = [];
+  if (v.p.devices.ios && v.p.devices.android) t.push('#안드·아이폰앱');
+  else if (v.p.devices.android) t.push('#안드로이드앱');
+  else if (!v.p.devices.ios) t.push('#PC전용');
+  if (v.p.cnt >= 5000) t.push('#평가많음');
+  if (v.p.last <= 60) t.push('#최근업데이트');
+  else if (v.p.last > 365 && v.p.last !== Infinity) t.push('#업데이트정체');
+  if ((v.play?.installs || 0) >= 500000) t.push('#설치50만+');
+  return t.slice(0, 3).map((x) => `<span class="ht">${x}</span>`).join('');
+};
+const hl = (v) => v.play?.installs ? `설치 ${inst(v.play.installs)}` : v.ios ? '아이폰 앱' : 'PC 이용';
 const card = (v) => `<li class="row">
-<span class="rk">${v.rank}</span>${icon(v, 48)}
+<span class="rkb">${String(v.rank).padStart(2, '0')}<small>RANK</small></span>
+<span class="lb">${icon(v, 56)}</span>
 <div class="nm"><h3><a href="/review/${v.id}/">${esc(v.name)}</a></h3><p>${esc(v.ed.comment || '')}</p>
-<div class="tags">${devTags(v.p.devices)}</div></div>
-${go(v, 'go', '바로가기')}
+<div class="hts">${tagsOf(v)}</div></div>
+<div class="hl"><b>${hl(v)}</b><span>★ 평점 ${v.p.raw ? v.p.raw.toFixed(1) : '-'}</span></div>
+${go(v, 'go', '사이트 보기')}
 </li>`;
 const champ = (v) => `<section class="champ" aria-labelledby="h-1">
 <p class="crown">${esc(v.ed.pick || '편집부 1위')}</p>
@@ -150,12 +167,13 @@ const home = page({
     itemListElement: list.map((v) => ({ '@type': 'ListItem', position: v.rank, name: v.name, url: `${BASE}/review/${v.id}/` })) },
   { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: homeFaq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }],
   body: `<section class="hero">
-<p class="chip">편집부 선정 · ${dot(ref)}</p>
+<p class="chip">${Y} EDITOR'S PICK RANKING</p>
 <h1>웹하드 순위 ${Y}년 ${M}월</h1>
 <p class="lead">편집부가 웹하드 ${list.length}곳을 직접 비교해 고른 순위입니다. 안드로이드·아이폰 스토어에 쌓인 평가 ${n(list.reduce((t, v) => t + v.p.cnt, 0))}건과 앱 관리 상태를 함께 살폈습니다.</p>
 </section>
 ${champ(top)}
-<section aria-labelledby="h-rank"><h2 id="h-rank">2위부터</h2>
+<section aria-labelledby="h-rank"><h2 id="h-rank">🏆 ${Y} 편집부 선정 웹하드 순위 TOP ${list.length}</h2>
+<p class="sub">1위를 뺀 나머지 순위입니다. 평점은 두 스토어 평가를 합친 평균입니다.</p>
 <ol class="rows" start="2">${list.slice(1).map(card).join('\n')}</ol>
 <p class="note">순위는 편집부가 정했습니다. 판단에 참고한 스토어 수치와 기준은 <a href="/method/">선정 기준</a>에 공개합니다.</p>
 </section>
