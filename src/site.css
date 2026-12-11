@@ -226,3 +226,6 @@ thead th{background:#1c1c21}
 .champ .cb{padding-top:40px}
 .champ>.cb{padding-top:56px}@media (max-width:640px){.champ>.cb{padding-top:48px}}
 /* 1위 버튼: 회색 채움 */.go.big{background:#2e2e35;color:#fafafa;border:1px solid #3f3f46}.go.big:hover{background:#3f3f46}
+
+/* 다크 배경 링크 가독성 */
+a{color:#ff9aa0}a:hover{color:#ffc2c5}.pt{color:#ffa486}
