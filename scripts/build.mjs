@@ -134,7 +134,6 @@ ${go(v, 'go', '바로가기')}
 const champ = (v) => `<section class="champ" aria-labelledby="h-1">
 <div class="big" aria-hidden="true">1</div>
 <div class="cb">
-<p class="crown">${esc(v.ed.pick || '이번 달 1위')}</p>
 <div class="clogo">${icon(v, 64)}</div>
 <h2 id="h-1">${esc(v.name)}</h2>
 <p class="cc">${esc(v.ed.comment || '')}</p>

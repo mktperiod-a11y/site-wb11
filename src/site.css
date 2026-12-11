@@ -223,3 +223,5 @@ thead th{background:#1c1c21}
 .pn{display:flex;align-items:center;gap:10px}
 .plg{display:inline-flex;align-items:center;justify-content:center;width:64px;height:34px;flex:none;background:#fff;border-radius:8px;padding:4px}
 .plg .wl{height:22px;max-width:56px}.plg .wl.ph{font-size:11px;color:#111}
+.champ .cb{padding-top:40px}
+.champ>.cb{padding-top:56px}@media (max-width:640px){.champ>.cb{padding-top:48px}}
