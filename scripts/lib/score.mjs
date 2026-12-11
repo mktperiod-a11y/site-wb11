@@ -1,5 +1,5 @@
 // 참고 지표 계산 (내부용)
-export const EXCLUDED = ['metoodisk', 'filecast', 'fileis', 'applefile', 'smartfile', 'pdpop', 'ggulfile'];
+export const EXCLUDED = ['metoodisk', 'filecast', 'fileis', 'applefile', 'smartfile', 'pdpop', 'ggulfile', 'tple'];
 const PRIOR_N = 50, PRIOR_R = 3.5;
 const days = (a, b) => (Date.parse(a) - Date.parse(b)) / 864e5;
 

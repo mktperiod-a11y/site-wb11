@@ -7,7 +7,7 @@ const arg = process.argv.indexOf('--base-url');
 const BASE = (arg > -1 ? process.argv[arg + 1] : process.env.BASE_URL || 'https://example.invalid').replace(/\/$/, '');
 const ROOT = new URL(BASE).pathname.replace(/\/$/, '');
 const OUT = '_site';
-const BANNED = ['미투디스크', '파일캐스트', '파일이즈', '애플파일', '스마트파일', '피디팝', '꿀파일'];
+const BANNED = ['미투디스크', '파일캐스트', '파일이즈', '애플파일', '스마트파일', '피디팝', '꿀파일', '티플'];
 const read = async (f) => JSON.parse(await readFile(f, 'utf8'));
 const vendors = (await read('data/vendors.json')).filter((v) => !EXCLUDED.includes(v.id));
 const ios = (await read('data/appstore.json')).apps;
@@ -24,11 +24,11 @@ const josa = (w, a, b) => ((w.charCodeAt(w.length - 1) - 0xac00) % 28 ? a : b);
 
 const list0 = vendors
   .map((v) => ({ ...v, play: play[v.id], ios: ios[v.id], p: parts(v, play[v.id], ios[v.id], ref) }))
-const list = list0;
 const ed = await read('data/editorial.json');
-const pos = Object.fromEntries(ed.order.map((x, i) => [x.id, i]));
+const ranking = await read('data/ranking.json');
 const cmt = Object.fromEntries(ed.order.map((x) => [x.id, x]));
-list.sort((a, b) => (pos[a.id] ?? 999) - (pos[b.id] ?? 999));
+// 노출은 ranking.json의 shown만. 대기열은 화면·사이트맵에 넣지 않는다.
+const list = ranking.shown.map((id) => list0.find((v) => v.id === id)).filter(Boolean);
 list.forEach((v, i) => { v.rank = i + 1; v.ed = cmt[v.id] || {}; });
 
 // 데이터에서 나온 문장만 쓴다
@@ -52,14 +52,13 @@ function why(v) {
 }
 const devTags = (d) => [['PC', d.pc], ['모바일웹', d.web], ['안드로이드', d.android], ['아이폰', d.ios]]
   .map(([t, on]) => `<span class="tag${on ? '' : ' off'}">${t}</span>`).join('');
-const icon = (v, s = 56) => existsSync(`src/logo/${v.id}.png`)
-  ? `<img class="ic" src="/logo/${v.id}.png" width="${s}" height="${s}" alt="${esc(v.name)} 로고" loading="lazy">`
-  : `<span class="ic ph" aria-hidden="true">${esc(v.name[0])}</span>`;
+// 웹 로고(가로형). 파일이 없으면 이름 글자로 대신한다.
+const icon = (v, h = 40) => existsSync(`src/weblogo/${v.id}.png`)
+  ? `<img class="wl" src="/weblogo/${v.id}.png" height="${h}" alt="${esc(v.name)}" loading="lazy">`
+  : `<span class="wl ph">${esc(v.name)}</span>`;
 const go = (v, cls = 'go', label = '사이트 바로가기') => `<a class="${cls}" href="/go/${v.id}/" rel="nofollow sponsored" target="_blank">${label} ›</a>`;
 
 function page({ path, title, desc, body, crumbs = [], ld = [], noindex = false, head = '' }) {
-  let band = '';
-  body = body.replace(/^\s*<section class="hero([^"]*)">([\s\S]*?)<\/section>/, (_, c, inner) => { band = `<section class="band${c}"><div class="wrap">${inner}</div></section>`; return ''; });
   const url = BASE + path;
   const nav = [['/', '웹하드 순위'], ['/guide/', '고르는 법'], ['/method/', '선정 기준']];
   const bc = crumbs.length ? `<nav class="bc" aria-label="위치"><a href="/">홈</a>${crumbs.map((t) => ` › ${esc(t)}`).join('')}</nav>` : '';
@@ -83,10 +82,9 @@ ${head}${ld.map((o) => `<script type="application/ld+json">${JSON.stringify(o).r
 </head>
 <body>
 <header class="top"><div class="wrap">
-<a class="brand" href="/"><span class="yr">${Y}</span>웹하드 비교노트 <small>편집부 선정 순위</small></a>
+<a class="brand" href="/"><span class="mk" aria-hidden="true"></span>웹하드 비교노트</a>
 <nav class="menu" aria-label="주 메뉴">${nav.map(([h, t]) => `<a href="${h}"${h === path ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</nav>
 </div></header>
-${band}
 <main class="wrap">
 ${bc}
 ${body}
@@ -113,28 +111,34 @@ const tagsOf = (v) => {
   if ((v.play?.installs || 0) >= 500000) t.push('#설치50만+');
   return t.slice(0, 3).map((x) => `<span class="ht">${x}</span>`).join('');
 };
-const hl = (v) => v.play?.installs ? `설치 ${inst(v.play.installs)}` : v.ios ? '아이폰 앱' : 'PC 이용';
+const meta = (v) => [v.p.raw ? `★ ${v.p.raw.toFixed(1)}` : null, v.play?.installs ? `설치 ${inst(v.play.installs)}` : null,
+  v.p.devices.ios && v.p.devices.android ? '안드·아이폰 앱' : v.p.devices.android ? '안드로이드 앱' : v.p.devices.ios ? '아이폰 앱' : 'PC']
+  .filter(Boolean).map((x) => `<span>${x}</span>`).join('');
 const card = (v) => `<li class="row">
-<span class="rkb">${String(v.rank).padStart(2, '0')}<small>RANK</small></span>
-<span class="lb">${icon(v, 56)}</span>
-<div class="nm"><h3><a href="/review/${v.id}/">${esc(v.name)}</a></h3><p>${esc(v.ed.comment || '')}</p>
-<div class="hts">${tagsOf(v)}</div></div>
-<div class="hl"><b>${hl(v)}</b><span>★ 평점 ${v.p.raw ? v.p.raw.toFixed(1) : '-'}</span></div>
-${go(v, 'go', '사이트 보기')}
+<span class="no">${v.rank}</span>
+<div class="bd">
+<a class="lg" href="/review/${v.id}/">${icon(v, 34)}</a>
+<h3><a href="/review/${v.id}/">${esc(v.name)}</a></h3>
+<p>${esc(v.ed.comment || '')}</p>
+<div class="mt">${meta(v)}</div>
+</div>
+${go(v, 'go', '바로가기')}
 </li>`;
 const champ = (v) => `<section class="champ" aria-labelledby="h-1">
-<p class="crown">${esc(v.ed.pick || '편집부 1위')}</p>
-<div class="cbody">${icon(v, 112)}<div>
-<h2 id="h-1"><span>1위</span> ${esc(v.name)}</h2>
+<div class="big" aria-hidden="true">1</div>
+<div class="cb">
+<p class="crown">${esc(v.ed.pick || '이번 달 1위')}</p>
+<div class="clogo">${icon(v, 64)}</div>
+<h2 id="h-1">${esc(v.name)}</h2>
 <p class="cc">${esc(v.ed.comment || '')}</p>
-<div class="tags">${devTags(v.p.devices)}</div></div></div>
 <dl class="kpi">
 <div><dt>두 스토어 평균</dt><dd>★ ${v.p.raw ? v.p.raw.toFixed(2) : '-'}</dd></div>
-<div><dt>평가 수</dt><dd>${n(v.p.cnt)}건</dd></div>
+<div><dt>평가</dt><dd>${n(v.p.cnt)}건</dd></div>
 <div><dt>안드로이드 설치</dt><dd>${v.play?.installs ? inst(v.play.installs) : '-'}</dd></div>
 <div><dt>최근 업데이트</dt><dd>${v.p.last === Infinity ? '-' : Math.round(v.p.last) + '일 전'}</dd></div>
 </dl>
 ${go(v, 'go big', `${esc(v.name)} 바로가기`)}
+</div>
 </section>`;
 
 const top = list[0];
@@ -155,7 +159,7 @@ const picks = [
 const homeFaq = [
   ['웹하드 순위는 누가 정하나요?', `편집부가 정합니다. 두 스토어의 평점·평가 수·설치 수·업데이트 날짜와 기기 지원 범위를 참고하되, 수치만으로 줄을 세우지는 않습니다. 참고 지표는 업체별 페이지에서 모두 볼 수 있습니다.`],
   ['평점이 높은데 순위가 낮은 곳은 왜 그런가요?', `평가 수가 적으면 평점만 보고 판단하지 않습니다. 평가 20건의 ★4.9보다 평가 1만 건의 ★4.7을 더 믿을 만하다고 봅니다.`],
-  ['앱이 없는 웹하드는 쓰기 불편한가요?', `${noApp.map((v) => v.name).join(', ')}처럼 스토어 앱이 확인되지 않은 곳은 PC 프로그램과 모바일 웹으로 이용합니다. 휴대폰으로 자주 본다면 앱이 있는 곳이 편합니다.`],
+  ['앱이 없는 웹하드는 쓰기 불편한가요?', `스토어 앱이 확인되지 않은 곳은 PC 프로그램과 모바일 웹으로 이용합니다. 휴대폰으로 자주 본다면 앱이 있는 곳이 편합니다.`],
   ['순위는 얼마나 자주 바뀌나요?', '스토어 수치는 매주 월요일 다시 받고, 순위는 편집부가 매달 검토합니다.'],
   ['노제휴 웹하드는 왜 없나요?', '저작권 제휴가 확인되지 않은 곳은 다루지 않습니다. 이용 중 불법 자료로 의심되는 파일은 받지 말고 신고하세요.'],
 ];
@@ -167,20 +171,20 @@ const home = page({
   ld: [{ '@context': 'https://schema.org', '@type': 'ItemList', name: homeTitle, dateModified: ref,
     itemListElement: list.map((v) => ({ '@type': 'ListItem', position: v.rank, name: v.name, url: `${BASE}/review/${v.id}/` })) },
   { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: homeFaq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }],
-  body: `<section class="hero">
-<p class="chip">${Y} EDITOR'S PICK RANKING</p>
+  body: `<section class="hero home">
+<p class="issue">${Y}년 ${M}월호 · ${dot(ref)} 갱신</p>
 <h1>웹하드 순위 ${Y}년 ${M}월</h1>
 <p class="lead">편집부가 웹하드 ${list.length}곳을 직접 비교해 고른 순위입니다. 안드로이드·아이폰 스토어에 쌓인 평가 ${n(list.reduce((t, v) => t + v.p.cnt, 0))}건과 앱 관리 상태를 함께 살폈습니다.</p>
 </section>
+<div class="layout"><div class="col">
 ${champ(top)}
-<section aria-labelledby="h-rank"><h2 id="h-rank">🏆 ${Y} 편집부 선정 웹하드 순위 TOP ${list.length}</h2>
-<p class="sub">1위를 뺀 나머지 순위입니다. 평점은 두 스토어 평가를 합친 평균입니다.</p>
+<section aria-labelledby="h-rank"><h2 id="h-rank" class="lbl">2위부터 ${list.length}위까지</h2>
 <ol class="rows" start="2">${list.slice(1).map(card).join('\n')}</ol>
 <p class="note">순위는 편집부가 정했습니다. 선정 방향은 <a href="/method/">선정 기준</a>에서 볼 수 있습니다.</p>
-</section>
-<section aria-labelledby="h-pick"><h2 id="h-pick">용도별로 고르면</h2>
-<ul class="picks">${picks.map(([t, v, s]) => `<li><span class="pt">${t}</span><a href="/review/${v.id}/">${icon(v, 36)}<b>${esc(v.name)}</b></a><p>${s}</p>${go(v, 'go sm', '바로가기')}</li>`).join('')}</ul>
-</section>
+</section></div>
+<aside class="side" aria-labelledby="h-pick"><h2 id="h-pick" class="lbl">용도별로 고르면</h2>
+<ul class="picks">${picks.map(([t, v, s]) => `<li><span class="pt">${t}</span><a class="pn" href="/review/${v.id}/">${esc(v.name)}</a><p>${s}</p>${go(v, 'go sm', '바로가기')}</li>`).join('')}</ul>
+</aside></div>
 <section aria-labelledby="h-sum"><h2 id="h-sum">이번 달 요약</h2>
 <ul class="facts">
 <li>편집부 1위는 <b>${esc(top.name)}</b>입니다. ${why(top)}.</li>
@@ -229,7 +233,7 @@ ${store('아이폰 (App Store)', v.ios, v.ios ? `<div><dt>최소 iOS</dt><dd>${e
 </div><p class="note">${dot(ref)} 수집. 스토어 화면에 보이는 값과 시점에 따라 조금 다를 수 있습니다.</p></section>
 ${cmp ? `<section><h2>${esc(cmp.name)}${josa(cmp.name, '과', '와')} 비교하면</h2><p>${esc(cmp.name)}${josa(cmp.name, '은', '는')} 편집부 ${cmp.rank}위입니다. ${
   cmp.p.raw && p.raw ? `평균 평점은 ${p.raw > cmp.p.raw ? esc(v.name) : esc(cmp.name)}${josa(p.raw > cmp.p.raw ? v.name : cmp.name, '이', '가')} 높고, ` : ''}설치 수는 ${(v.play?.installs || 0) >= (cmp.play?.installs || 0) ? esc(v.name) : esc(cmp.name)} 쪽이 같거나 많습니다. <a href="/review/${cmp.id}/">${esc(cmp.name)} 보기</a></p></section>` : ''}
-<section><h2>주변 순위</h2><ul class="mini">${near.map((o) => `<li><a href="/review/${o.id}/">${icon(o, 32)}${esc(o.name)} <span>${o.rank}위</span></a></li>`).join('')}</ul></section>`,
+<section><h2>주변 순위</h2><ul class="mini">${near.map((o) => `<li><a href="/review/${o.id}/">${esc(o.name)} <span>${o.rank}위</span></a></li>`).join('')}</ul></section>`,
   });
 }
 

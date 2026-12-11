@@ -1,0 +1,79 @@
+{
+ "ondisk": {
+  "from": "new.ondisk.co.kr",
+  "at": "2026-12-11"
+ },
+ "filebogo": {
+  "from": "www.filebogo.com",
+  "at": "2026-12-11"
+ },
+ "yesfile": {
+  "from": "m.yesfile.com",
+  "at": "2026-12-11",
+  "fixed": true
+ },
+ "wedisk": {
+  "from": "m.wedisk.co.kr",
+  "at": "2026-12-11"
+ },
+ "filekuki": {
+  "from": "www.filekuki.com",
+  "at": "2026-12-11",
+  "fixed": true
+ },
+ "filesun": {
+  "from": "www.filesun.com",
+  "at": "2026-12-11"
+ },
+ "filejo": {
+  "from": "extra.filejo.com",
+  "at": "2026-12-11"
+ },
+ "filemong": {
+  "from": "filemong.com",
+  "at": "2026-12-11"
+ },
+ "tple": {
+  "from": "www.pdpop.com",
+  "at": "2026-12-11"
+ },
+ "filemaru": {
+  "from": "www.filemaru.com",
+  "at": "2026-12-11"
+ },
+ "ssadafile": {
+  "from": "ssadafile.com",
+  "at": "2026-12-11",
+  "fixed": true
+ },
+ "filecity": {
+  "from": "www.filecity.co.kr",
+  "at": "2026-12-11"
+ },
+ "todisk": {
+  "from": "www.todisk.com",
+  "at": "2026-12-11"
+ },
+ "filestar": {
+  "from": "filestar.co.kr",
+  "at": "2026-12-11"
+ },
+ "geniefile": {
+  "from": "geniefile.com",
+  "at": "2026-12-11"
+ },
+ "bigfile": {
+  "from": "www.bigfile.co.kr",
+  "at": "2026-12-11",
+  "fixed": true
+ },
+ "filenori": {
+  "from": "www.filenori.com",
+  "at": "2026-12-11"
+ },
+ "kdisk": {
+  "from": "cimage.kdisk.co.kr",
+  "at": "2026-12-11",
+  "fixed": true
+ }
+}

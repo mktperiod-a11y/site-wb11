@@ -13,7 +13,7 @@ test('적은 평가 수는 보정된다', () => {
 
 test('빌드 결과에 제외 업체가 없다', () => {
   execFileSync('node', ['scripts/build.mjs', '--base-url', 'https://example.invalid/p']);
-  const banned = ['미투디스크', '파일캐스트', '파일이즈', '애플파일', '스마트파일', '피디팝', '꿀파일'];
+  const banned = ['미투디스크', '파일캐스트', '파일이즈', '애플파일', '스마트파일', '피디팝', '꿀파일', '티플'];
   const walk = (d) => readdirSync(d, { withFileTypes: true }).flatMap((e) => e.isDirectory() ? walk(`${d}/${e.name}`) : e.name.endsWith('.html') ? [`${d}/${e.name}`] : []);
   for (const f of walk('_site')) {
     const h = readFileSync(f, 'utf8');

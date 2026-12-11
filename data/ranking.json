@@ -1,0 +1,48 @@
+{
+ "date": "2026-12-07",
+ "show": 12,
+ "pinned": [
+  "kdisk",
+  "ondisk"
+ ],
+ "shown": [
+  "kdisk",
+  "ondisk",
+  "yesfile",
+  "filesun",
+  "filejo",
+  "filebogo",
+  "filenori",
+  "ssadafile",
+  "filemong",
+  "filekuki",
+  "bigfile",
+  "geniefile"
+ ],
+ "waitlist": [
+  "todisk",
+  "filestar",
+  "filemaru",
+  "filecity",
+  "wedisk"
+ ],
+ "scores": {
+  "ondisk": 95,
+  "yesfile": 89,
+  "filesun": 88,
+  "kdisk": 83,
+  "filejo": 75,
+  "filebogo": 73,
+  "filenori": 73,
+  "ssadafile": 72,
+  "filemong": 70,
+  "filekuki": 68,
+  "bigfile": 68,
+  "geniefile": 64,
+  "todisk": 58,
+  "filestar": 57,
+  "filemaru": 56,
+  "filecity": 53,
+  "wedisk": 35
+ }
+}
