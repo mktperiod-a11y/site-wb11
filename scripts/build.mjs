@@ -77,12 +77,19 @@ ${noindex ? '<meta name="robots" content="noindex,nofollow">' : `<link rel="cano
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${url}">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:image" content="${BASE}/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="웹하드 비교노트">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="/site.css">
 ${head}${ld.map((o) => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`).join('\n')}
 </head>
 <body>
 <header class="top"><div class="wrap">
-<a class="brand" href="/"><span class="mk" aria-hidden="true"></span>웹하드 비교노트</a>
+<a class="brand" href="/"><img class="mk" src="/favicon.svg" width="28" height="28" alt="">웹하드 비교노트</a>
 <nav class="menu" aria-label="주 메뉴">${nav.map(([h, t]) => `<a href="${h}"${h === path ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</nav>
 </div></header>
 <main class="wrap">

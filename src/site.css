@@ -132,3 +132,32 @@ thead th{background:var(--soft);color:var(--sub)}
 .hero .tag{background:rgba(255,255,255,.25);color:#fff}
 .mini a,.st,.faq div{border-color:var(--line)}
 .foot{background:#1d1d21;color:#a1a1aa}
+/* ---- 그레이스케일 강조: 1위 짙은 차콜 > 본문 흰색 > 보조 연회색 ---- */
+:root{--g900:#18181b;--g800:#27272a;--g700:#3f3f46;--g500:#71717a;--g400:#a1a1aa;--g200:#e4e4e7;--g100:#f4f4f5;--g50:#fafafa;--bg:var(--g100);--line:var(--g200);--soft:var(--g100);--ink:var(--g900);--sub:var(--g500)}
+.top{background:#fff}
+.champ{background:var(--g900);border:0;box-shadow:0 24px 48px -24px rgba(0,0,0,.55)}
+.cb{background:var(--g900);color:#fff}
+.big{box-shadow:0 0 0 6px var(--g100)}
+.crown{background:var(--g800);color:#fff}
+.clogo{background:#fff;box-shadow:none}
+.champ h2{color:#fff}.cc{color:var(--g200)}
+.kpi div{background:var(--g800)}.kpi dt{color:var(--g400)}.kpi dd{color:#fff}
+.go.big{background:var(--acc)}
+.lbl{color:var(--g900)}
+.row{background:#fff;border-color:var(--g200)}
+.row:hover{border-color:var(--g400)}
+.no{color:var(--g400);font-size:26px}
+.row:nth-child(-n+2) .no{color:var(--g700)}
+.lg{background:#fff;border-color:var(--g200)}
+.bd h3 a{color:var(--g900)}.bd p{color:var(--g700)}
+.mt span,.mt span:first-child{background:var(--g100);color:var(--g700)}
+.go{background:var(--g900);color:#fff;border-color:var(--g900)}
+.go:hover{background:var(--g700);border-color:var(--g700)}
+.side{background:var(--g50);border-color:var(--g200)}
+.pt{color:var(--g500)}
+.picks .go{background:#fff;color:var(--g900);border-color:var(--g400)}
+.picks .go:hover{background:var(--g900);color:#fff}
+.menu a[aria-current]{color:var(--g900);box-shadow:inset 0 -2px 0 var(--acc);border-radius:0}
+.faq dt::before{color:var(--g400)}
+.foot{background:var(--g900)}
+.mk{background:none;border-radius:8px}
