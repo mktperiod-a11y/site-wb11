@@ -1,4 +1,4 @@
-// 공개 산식(100점): 통합 평점 45 + 이용자 규모 25 + 앱 관리 15 + 기기 지원 15
+// 참고 지표 계산 (내부용)
 export const EXCLUDED = ['metoodisk', 'filecast', 'fileis', 'applefile', 'smartfile', 'pdpop', 'ggulfile'];
 const PRIOR_N = 50, PRIOR_R = 3.5;
 const days = (a, b) => (Date.parse(a) - Date.parse(b)) / 864e5;
