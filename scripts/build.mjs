@@ -97,7 +97,7 @@ ${bc}
 ${body}
 </main>
 <footer class="foot"><div class="wrap">
-<p>순위 자료: Google Play·App Store 한국 스토어 공개 정보, ${dot(ref)} 수집. 순위는 편집부 자체 선정이며, 바로가기에는 제휴 링크가 포함될 수 있습니다.</p>
+<p>이 순위는 편집부가 자체 기준으로 정리했으며, 업체 정책과 서비스 내용은 바뀔 수 있으니 이용 전 각 사이트에서 확인하세요. 바로가기에는 제휴 링크가 포함될 수 있습니다.</p>
 <p><a href="/legal/#disclaimer">면책 조항</a> · <a href="/legal/#copyright">저작권·복제 금지</a></p>
 <p>© ${Y} 웹하드 비교노트. 이 사이트의 글·순위·디자인을 허락 없이 복제하거나 옮겨 쓸 수 없습니다.</p>
 </div></footer>
