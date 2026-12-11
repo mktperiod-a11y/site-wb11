@@ -16,5 +16,39 @@
    "geniefile"
   ],
   "changes": []
+ },
+ {
+  "date": "2026-12-11",
+  "shown": [
+   "kdisk",
+   "ondisk",
+   "yesfile",
+   "filesun",
+   "filejo",
+   "filebogo",
+   "filenori",
+   "ssadafile",
+   "filemong",
+   "bigfile",
+   "geniefile",
+   "filekuki"
+  ],
+  "changes": [
+   {
+    "id": "bigfile",
+    "from": 11,
+    "to": 10
+   },
+   {
+    "id": "geniefile",
+    "from": 12,
+    "to": 11
+   },
+   {
+    "id": "filekuki",
+    "from": 10,
+    "to": 12
+   }
+  ]
  }
 ]
