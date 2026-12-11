@@ -213,3 +213,5 @@ thead th{background:#1c1c21}
 .cb{border-radius:27px}
 @media (max-width:640px){.no{width:34px;height:34px;font-size:15px;margin:0}}
 .go.big{box-shadow:none}
+.no,.row:nth-child(-n+2) .no{background:#2e2e35;color:#e4e4e7}
+.no,.row:nth-child(-n+2) .no{background:#3f3f46;color:#fafafa}
