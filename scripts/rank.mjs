@@ -21,15 +21,18 @@ const order = [...pinned, ...rest.map((x) => x.id)];
 const shown = order.slice(0, SHOW), waitlist = order.slice(SHOW);
 const scores = Object.fromEntries(scored.map((x) => [x.id, x.s]));
 
+// 집계마다 기록을 남긴다(주간 흐름용). 같은 날 다시 돌리면 그날 기록을 고쳐 쓰고, 변동은 직전 날짜 기록과 비교한다.
+const base = [...hist].reverse().find((h) => h.date < ref) || (prev && prev.date !== ref ? prev : null);
 const changes = [];
-const before = prev?.shown || [];
+const before = base?.shown || [];
 order.forEach((id, i) => {
   const was = before.indexOf(id);
   const now = i < SHOW ? i + 1 : null;
   const old = was > -1 ? was + 1 : null;
-  if (prev && now !== old) changes.push({ id, from: old, to: now });
+  if (base && now !== old) changes.push({ id, from: old, to: now });
 });
-if (!prev || changes.length) hist.push({ date: ref, shown, changes });
+if (hist.at(-1)?.date === ref) hist.pop();
+hist.push({ date: ref, shown, changes });
 await writeFile('data/ranking.json', JSON.stringify({ date: ref, show: SHOW, pinned, shown, waitlist, scores }, null, 1) + '\n');
 await writeFile('data/rank-history.json', JSON.stringify(hist.slice(-52), null, 1) + '\n');
 console.log(`노출 ${shown.length}곳, 대기 ${waitlist.length}곳, 변동 ${changes.length}건`);

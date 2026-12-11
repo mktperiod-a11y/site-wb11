@@ -35,6 +35,8 @@ jobs:
           git add data
           git diff --cached --quiet || git commit -m "앱스토어 정보 갱신 $(date -u +%F)"
           git push
+      - name: 글꼴 줄이기 도구
+        run: pip install --quiet fonttools brotli
       - run: npm test
       - id: pages
         uses: actions/configure-pages@v5

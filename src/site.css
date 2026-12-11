@@ -255,3 +255,18 @@ a{color:#ff8f87}a:hover{color:#fff}.pt{color:#ff8f87}
 body{min-height:100vh;display:flex;flex-direction:column}body>main{flex:1 0 auto;width:100%}
 .nf{padding:56px 0 24px}.nf h1{font-size:38px;line-height:1.25;margin:0 0 12px}.nf p{color:#a1a1aa;margin:0 0 8px}.nf a{font-weight:600}
 @media (max-width:640px){.nf{padding:40px 0 16px}.nf h1{font-size:30px}}
+/* 순위 변동·상황별·순위 흐름 */
+.moves{list-style:none;margin:0;padding:6px 20px;background:#16161b;border:1px solid #24242a;border-radius:var(--r)}
+.moves li{display:grid;grid-template-columns:1fr auto auto;gap:16px;align-items:center;padding:12px 0;border-bottom:1px solid #24242a}.moves li:last-child{border:0}
+.moves .ft{color:#a1a1aa;font-size:14px}.moves .nm{color:#e4e4e7}
+.moves b{font-size:13px;padding:3px 10px;border-radius:999px;background:#27272a;color:#e4e4e7;white-space:nowrap}.moves b.dn{color:#a1a1aa}
+.more{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.more a{display:block;background:#16161b;border:1px solid #24242a;border-radius:16px;padding:18px 20px;text-decoration:none;color:#e4e4e7}
+.more a:hover{border-color:#3f3f46;color:#fff}.more b{display:block;font-size:16px;margin-bottom:6px}.more span{display:block;font-size:14px;color:#a1a1aa;line-height:1.5}
+.flow{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.flow li{background:#16161b;border:1px solid #24242a;border-radius:12px;padding:10px 14px;min-width:84px}
+.flow span{display:block;font-size:12px;color:#a1a1aa}.flow b{display:block;font-size:17px;color:#fafafa;margin-top:2px}
+.flow li:last-child{border-color:#3f3f46}
+.st h3 .rk{font-size:12px;color:#a1a1aa;font-weight:600;margin-left:4px}
+.foot .fl a{color:#a1a1aa}.nar{display:none}
+@media (max-width:640px){.more{grid-template-columns:1fr}.moves li{grid-template-columns:1fr auto;gap:4px 12px}.moves .ft{grid-row:2;grid-column:1/3;font-size:13px}.nar{display:inline}}

@@ -20,4 +20,6 @@ test('빌드 결과에 제외 업체가 없다', () => {
     for (const b of banned) assert.ok(!h.includes(b), `${f}: ${b}`);
     assert.ok(!h.includes('href="/') || h.includes('href="/p/'), `${f}: 경로 접두사`);
   }
+  const sm = readFileSync('_site/sitemap.xml', 'utf8');
+  for (const u of ['/iphone/', '/rating/', '/android/']) assert.ok(sm.includes(u), `사이트맵: ${u}`);
 });
