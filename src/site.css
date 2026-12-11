@@ -205,3 +205,11 @@ thead th{background:#1c1c21}
 .crown{margin:-4px 0 22px 64px}
 @media (max-width:640px){.big{top:-16px;left:18px;width:46px;height:46px;font-size:21px}.crown{margin-left:56px}}
 .crown{margin-top:-22px}@media (max-width:640px){.crown{margin-top:-20px}}
+/* 2위부터 순위 동그라미: 밝은 회색(100) 원 + 짙은 숫자 */
+.no{width:40px;height:40px;border-radius:50%;background:#f4f4f5;color:#18181b;font-size:17px;font-weight:700;display:flex;align-items:center;justify-content:center;margin:0 auto}
+.row:nth-child(-n+2) .no{color:#18181b}
+/* 1위 카드: 그림자 대신 그라데이션 아웃라인 */
+.champ{padding:1.5px;background:linear-gradient(120deg,#ff3d77,#ff6a4d 50%,#ffb02e);box-shadow:none}
+.cb{border-radius:27px}
+@media (max-width:640px){.no{width:34px;height:34px;font-size:15px;margin:0}}
+.go.big{box-shadow:none}
