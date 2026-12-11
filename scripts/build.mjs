@@ -190,7 +190,7 @@ ${champ(top)}
 <p class="note">순위는 편집부가 정했습니다. 선정 방향은 <a href="/method/">선정 기준</a>에서 볼 수 있습니다.</p>
 </section></div>
 <aside class="side" aria-labelledby="h-pick"><h2 id="h-pick" class="lbl">용도별로 고르면</h2>
-<ul class="picks">${picks.map(([t, v, s]) => `<li><span class="pt">${t}</span><a class="pn" href="/review/${v.id}/">${esc(v.name)}</a><p>${s}</p>${go(v, 'go sm', '바로가기')}</li>`).join('')}</ul>
+<ul class="picks">${picks.map(([t, v, s]) => `<li><span class="pt">${t}</span><a class="pn" href="/review/${v.id}/"><span class="plg">${icon(v, 22)}</span>${esc(v.name)}</a><p>${s}</p>${go(v, 'go sm', '바로가기')}</li>`).join('')}</ul>
 </aside></div>
 <section aria-labelledby="h-sum"><h2 id="h-sum">이번 달 요약</h2>
 <ul class="facts">

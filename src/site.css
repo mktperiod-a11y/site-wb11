@@ -48,7 +48,7 @@ section>p,section>ul{max-width:48em}
 .cc{margin:0;color:#4a3d47;font-size:17px}
 .kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:22px 0}
 .kpi div{background:var(--soft);border-radius:16px;padding:14px 16px}
-.kpi dt{font-size:13px;color:var(--sub)}.kpi dd{margin:2px 0 0;font-size:22px;font-weight:700;background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent}
+.kpi dt{font-size:13px;color:var(--sub)}.kpi dd{margin:2px 0 0;font-size:22px;font-weight:700;}
 .go{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border-radius:999px;background:var(--g);color:#fff;font-weight:700;font-size:15px;text-decoration:none;white-space:nowrap;box-shadow:0 8px 18px -8px rgba(255,61,119,.6)}
 .go:hover{filter:brightness(1.05)}
 .go.big{position:static;width:100%;height:auto;min-height:62px;font-size:19px;border-radius:18px;box-shadow:0 14px 28px -12px rgba(255,61,119,.75)}
@@ -216,3 +216,10 @@ thead th{background:#1c1c21}
 .no,.row:nth-child(-n+2) .no{background:#2e2e35;color:#e4e4e7}
 .no,.row:nth-child(-n+2) .no{background:#3f3f46;color:#fafafa}
 .no,.row:nth-child(-n+2) .no{background:#27272a;color:#e4e4e7}
+/* 오른쪽 패널 강조 */
+.side{background:#1c1c22;border:1px solid #2c2c33;position:sticky;overflow:hidden}
+.side .lbl{font-size:19px}
+.pt{background:none;color:#ff8a65;font-size:13px}
+.pn{display:flex;align-items:center;gap:10px}
+.plg{display:inline-flex;align-items:center;justify-content:center;width:64px;height:34px;flex:none;background:#fff;border-radius:8px;padding:4px}
+.plg .wl{height:22px;max-width:56px}.plg .wl.ph{font-size:11px;color:#111}
