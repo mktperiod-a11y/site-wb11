@@ -236,3 +236,4 @@ a{color:#ff8f87}a:hover{color:#fff}.pt{color:#ff8f87}
 @media (min-width:641px){.hero{padding:36px 36px}.hero h1{font-size:38px}.champ>.cb{padding:50px 28px 26px}.champ h2{font-size:30px}.clogo .wl{height:52px}.cc{font-size:16px}.kpi>*{padding:12px 14px}.champ .go.big{height:56px;font-size:18px}}
 .faq div{border-color:#3a3a42}
 .picks .pt{display:inline-block;background:rgba(255,143,135,.12);color:#ff8f87;padding:4px 10px;border-radius:999px;font-size:12px;margin-bottom:10px}
+.picks .go.sm{display:flex;width:100%;justify-content:center;background:#27272a;border:0;border-radius:10px}.picks .go.sm:hover{background:#3f3f46}
