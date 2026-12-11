@@ -4,8 +4,9 @@
   "at": "2026-12-11"
  },
  "filebogo": {
-  "from": "www.filebogo.com",
-  "at": "2026-12-11"
+  "from": "wimg.filebogo.com",
+  "at": "2026-12-11",
+  "fixed": true
  },
  "yesfile": {
   "from": "m.yesfile.com",
@@ -53,11 +54,13 @@
  },
  "todisk": {
   "from": "www.todisk.com",
-  "at": "2026-12-11"
+  "at": "2026-12-11",
+  "fixed": true
  },
  "filestar": {
-  "from": "filestar.co.kr",
-  "at": "2026-12-11"
+  "from": "pic.filestar.co.kr",
+  "at": "2026-12-11",
+  "fixed": true
  },
  "geniefile": {
   "from": "geniefile.com",

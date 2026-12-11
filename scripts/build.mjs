@@ -18,6 +18,7 @@ const [Y, M] = ref.split('-').map(Number);
 
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const dot = (d) => d.replaceAll('-', '.');
+const md = (d) => `${+d.slice(5, 7)}월 ${+d.slice(8, 10)}일`;
 const n = (x) => x.toLocaleString('ko-KR');
 const inst = (x) => (x >= 1e6 ? `${x / 1e6 * 100}만` : x >= 1e4 ? `${x / 1e4}만` : n(x)) + '+';
 const josa = (w, a, b) => ((w.charCodeAt(w.length - 1) - 0xac00) % 28 ? a : b);
@@ -99,7 +100,7 @@ ${body}
 <footer class="foot"><div class="wrap">
 <p>이 순위는 편집부가 자체 기준으로 정리했으며, 업체 정책과 서비스 내용은 바뀔 수 있으니 이용 전 각 사이트에서 확인하세요. 바로가기에는 제휴 링크가 포함될 수 있습니다.</p>
 <p><a href="/legal/#disclaimer">면책 조항</a> · <a href="/legal/#copyright">저작권·복제 금지</a></p>
-<p>© ${Y} 웹하드 비교노트. 이 사이트의 글·순위·디자인을 허락 없이 복제하거나 옮겨 쓸 수 없습니다.</p>
+<p>© 웹하드 비교노트. 이 사이트의 글·순위·디자인을 허락 없이 복제하거나 옮겨 쓸 수 없습니다.</p>
 </div></footer>
 </body>
 </html>
@@ -169,17 +170,17 @@ const homeFaq = [
   ['순위는 얼마나 자주 바뀌나요?', '스토어 수치는 매주 월요일 다시 받고, 순위는 편집부가 매달 검토합니다.'],
   ['노제휴 웹하드는 왜 없나요?', '저작권 제휴가 확인되지 않은 곳은 다루지 않습니다. 이용 중 불법 자료로 의심되는 파일은 받지 말고 신고하세요.'],
 ];
-const homeTitle = `웹하드 순위 ${Y}년 ${M}월 | 편집부가 고른 P2P 사이트 추천`;
+const homeTitle = `웹하드 순위 ${M}월 | 편집부가 고른 P2P 사이트 추천`;
 const home = page({
   path: '/',
   title: homeTitle,
-  desc: `편집부가 웹하드 ${list.length}곳을 비교해 고른 ${Y}년 ${M}월 순위입니다. 1위 ${top.name}을 비롯해 두 스토어 평점·설치 수·기기 지원을 함께 정리했습니다.`,
+  desc: `편집부가 웹하드 ${list.length}곳을 비교해 고른 ${M}월 순위입니다. 1위 ${top.name}을 비롯해 두 스토어 평점·설치 수·기기 지원을 함께 정리했습니다.`,
   ld: [{ '@context': 'https://schema.org', '@type': 'ItemList', name: homeTitle, dateModified: ref,
     itemListElement: list.map((v) => ({ '@type': 'ListItem', position: v.rank, name: v.name, url: `${BASE}/review/${v.id}/` })) },
   { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: homeFaq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }],
   body: `<section class="hero home">
-<p class="issue">${Y}년 ${M}월호 · ${dot(ref)} 갱신</p>
-<h1>웹하드 순위 ${Y}년 ${M}월</h1>
+<p class="issue">${md(ref)} 갱신</p>
+<h1>웹하드 순위 ${M}월</h1>
 <p class="lead">편집부가 웹하드 ${list.length}곳을 직접 비교해 고른 순위입니다. 안드로이드·아이폰 스토어에 쌓인 평가 ${n(list.reduce((t, v) => t + v.p.cnt, 0))}건과 앱 관리 상태를 함께 살폈습니다.</p>
 </section>
 <div class="layout"><div class="col">
@@ -219,12 +220,12 @@ function review(v) {
   const near = list.filter((x) => Math.abs(x.rank - v.rank) <= 2 && x.id !== v.id);
   const cmp = near[0];
   const store = (label, s, extra) => s
-    ? `<div class="st"><h3>${label}</h3><dl><div><dt>평점</dt><dd>★ ${s.rating?.toFixed(2) ?? '-'}</dd></div><div><dt>평가 수</dt><dd>${n(s.ratingCount)}</dd></div>${extra}<div><dt>최근 업데이트</dt><dd>${s.updated ? dot(s.updated) : '-'}</dd></div></dl></div>`
+    ? `<div class="st"><h3>${label}</h3><dl><div><dt>평점</dt><dd>★ ${s.rating?.toFixed(2) ?? '-'}</dd></div><div><dt>평가 수</dt><dd>${n(s.ratingCount)}</dd></div>${extra}<div><dt>최근 업데이트</dt><dd>${s.updated ? Math.max(0, Math.round((Date.parse(ref) - Date.parse(s.updated)) / 864e5)) + '일 전' : '-'}</dd></div></dl></div>`
     : `<div class="st off"><h3>${label}</h3><p>스토어 앱을 확인하지 못했습니다.</p></div>`;
   return page({
     path: `/review/${v.id}/`,
-    title: `${v.name} 평점·순위 정리 - 웹하드 ${v.rank}위 (${Y}년 ${M}월)`,
-    desc: `${v.name}${josa(v.name, '은', '는')} ${Y}년 ${M}월 편집부 선정 웹하드 ${v.rank}위입니다. ${why(v)}. 스토어별 수치를 정리했습니다.`,
+    title: `${v.name} 평점·순위 정리 - 웹하드 ${v.rank}위 (${M}월)`,
+    desc: `${v.name}${josa(v.name, '은', '는')} ${M}월 편집부 선정 웹하드 ${v.rank}위입니다. ${why(v)}. 스토어별 수치를 정리했습니다.`,
     crumbs: [v.name],
     body: `<section class="hero rv">${icon(v, 72)}<div>
 <p class="chip">편집부 선정 ${v.rank}위</p>
@@ -236,7 +237,7 @@ function review(v) {
 <section><h2>스토어별 수치</h2><div class="stores">
 ${store('안드로이드 (Google Play)', v.play, v.play ? `<div><dt>설치</dt><dd>${inst(v.play.installs)}</dd></div>` : '')}
 ${store('아이폰 (App Store)', v.ios, v.ios ? `<div><dt>최소 iOS</dt><dd>${esc(v.ios.minOs)}</dd></div>` : '')}
-</div><p class="note">${dot(ref)} 수집. 스토어 화면에 보이는 값과 시점에 따라 조금 다를 수 있습니다.</p></section>
+</div><p class="note">${md(ref)} 기준. 스토어 화면에 보이는 값과 시점에 따라 조금 다를 수 있습니다.</p></section>
 ${cmp ? `<section><h2>${esc(cmp.name)}${josa(cmp.name, '과', '와')} 비교하면</h2><p>${esc(cmp.name)}${josa(cmp.name, '은', '는')} 편집부 ${cmp.rank}위입니다. ${
   cmp.p.raw && p.raw ? `평균 평점은 ${p.raw > cmp.p.raw ? esc(v.name) : esc(cmp.name)}${josa(p.raw > cmp.p.raw ? v.name : cmp.name, '이', '가')} 높고, ` : ''}설치 수는 ${(v.play?.installs || 0) >= (cmp.play?.installs || 0) ? esc(v.name) : esc(cmp.name)} 쪽이 같거나 많습니다. <a href="/review/${cmp.id}/">${esc(cmp.name)} 보기</a></p></section>` : ''}
 <section><h2>주변 순위</h2><ul class="mini">${near.map((o) => `<li><a href="/review/${o.id}/">${esc(o.name)} <span>${o.rank}위</span></a></li>`).join('')}</ul></section>`,
@@ -246,7 +247,7 @@ ${cmp ? `<section><h2>${esc(cmp.name)}${josa(cmp.name, '과', '와')} 비교하�
 // ---------- 고르는 법 ----------
 const guide = page({
   path: '/guide/',
-  title: `웹하드 고르는 법 - 평점·설치 수·앱 관리로 확인하기 (${Y}년)`,
+  title: `웹하드 고르는 법 - 평점·설치 수·앱 관리로 확인하기`,
   desc: '웹하드를 고를 때 가입 혜택보다 먼저 볼 것들입니다. 스토어 평점 읽는 법, 설치 수의 의미, 앱 업데이트 확인, 아이폰 이용 가능 여부를 정리했습니다.',
   crumbs: ['고르는 법'],
   body: `<section class="hero"><h1>웹하드 고르는 법</h1><p class="lead">가입 포인트는 금방 쓰고 끝나지만, 결제한 뒤 불편한 앱은 계속 씁니다. 결제 전에 스토어에서 직접 확인할 수 있는 네 가지를 정리했습니다.</p></section>
@@ -272,7 +273,7 @@ const method = page({
 <li><b>편집부 검토</b> — 위 자료만으로 드러나지 않는 이용 편의와 안정성</li>
 </ul></section>
 <section><h2>하지 않는 것</h2><p>업체가 순위를 사거나 정할 수 없습니다. 업체에 순위 산정 방식을 미리 알려 주지 않습니다.</p></section>
-<section><h2>갱신</h2><p>스토어 자료는 매주, 순위는 매달 검토합니다. 마지막 자료 수집 ${dot(ref)}.</p></section>`,
+<section><h2>갱신</h2><p>스토어 자료는 매주, 순위는 매달 검토합니다. 마지막 갱신 ${md(ref)}.</p></section>`,
 });
 
 const legal = page({
@@ -280,7 +281,7 @@ const legal = page({
   title: '면책 조항 및 저작권 안내 | 웹하드 비교노트',
   desc: '웹하드 비교노트의 면책 조항과 저작권·사이트 복제 금지 안내입니다. 순위·정보의 성격, 외부 사이트 이용 책임, 무단 복제와 크롤링 금지를 안내합니다.',
   crumbs: ['면책 조항·저작권'],
-  body: `<section class="hero"><h1>면책 조항 및 저작권 안내</h1><p class="lead">이 사이트를 이용하면 아래 내용에 동의한 것으로 봅니다. 시행일 ${dot(ref)}.</p></section>
+  body: `<section class="hero"><h1>면책 조항 및 저작권 안내</h1><p class="lead">이 사이트를 이용하면 아래 내용에 동의한 것으로 봅니다.</p></section>
 <section id="disclaimer"><h2>면책 조항</h2><ol class="facts">
 <li>이 사이트의 순위와 평가는 편집부의 주관적인 의견이며, 특정 서비스의 품질이나 안전을 보증하지 않습니다.</li>
 <li>평점·설치 수 등 수치는 각 앱 마켓의 공개 정보를 수집 시점 기준으로 옮긴 것으로, 실제와 다르거나 바뀌었을 수 있습니다.</li>
