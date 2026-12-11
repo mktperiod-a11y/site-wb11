@@ -201,11 +201,11 @@ ${noApp.length ? `<li>${noApp.map((v) => v.name).join(', ')}${josa(noApp.at(-1).
 </ul></section>
 <section aria-labelledby="h-gap"><h2 id="h-gap">안드로이드와 아이폰, 평가가 다른 곳</h2>
 <p class="lead">같은 웹하드라도 기기에 따라 만족도가 다릅니다. 두 스토어 평점 차이가 큰 순서입니다(아이폰 평가 20건 이상).</p>
-<ul class="gaps">${gaps.map(({ v, g }) => `<li><a href="/review/${v.id}/">${esc(v.name)}</a><span>안드로이드 ★${v.play.rating.toFixed(2)}</span><span>아이폰 ★${v.ios.rating.toFixed(2)}</span><b class="${g > 0 ? 'and' : 'ios'}">${g > 0 ? '안드로이드' : '아이폰'} +${Math.abs(g).toFixed(2)}</b></li>`).join('')}</ul>
+<ul class="gaps">${gaps.map(({ v, g }) => `<li><a href="/review/${v.id}/">${esc(v.name)}</a><span class="gr"><span>안드로이드 ★${v.play.rating.toFixed(2)}</span><span>아이폰 ★${v.ios.rating.toFixed(2)}</span></span><b class="${g > 0 ? 'and' : 'ios'}">${g > 0 ? '안드로이드' : '아이폰'} +${Math.abs(g).toFixed(2)}</b></li>`).join('')}</ul>
 <p class="note">아이폰에서 평점이 크게 낮다면 아이폰 앱보다 모바일 웹이 나을 수 있습니다.</p></section>
 <section aria-labelledby="h-tbl"><h2 id="h-tbl">웹하드 비교표</h2>
 <div class="tbl"><table>
-<thead><tr><th scope="col">순위</th><th scope="col">웹하드</th><th scope="col">평균 평점</th><th scope="col">평가 수</th><th scope="col">안드로이드 설치</th><th scope="col">아이폰 앱</th></tr></thead>
+<thead><tr><th scope="col">순위</th><th scope="col">웹하드</th><th scope="col"><span class="wide">평균 </span>평점</th><th scope="col">평가 수</th><th scope="col"><span class="wide">안드로이드 </span>설치</th><th scope="col">아이폰<span class="wide"> 앱</span></th></tr></thead>
 <tbody>${list.map((v) => `<tr><td>${v.rank}</td><th scope="row"><a href="/review/${v.id}/">${esc(v.name)}</a></th><td>${v.p.raw ? v.p.raw.toFixed(2) : '-'}</td><td>${v.p.cnt ? n(v.p.cnt) : '-'}</td><td>${v.play?.installs ? inst(v.play.installs) : '-'}</td><td>${v.ios ? '있음' : '-'}</td></tr>`).join('')}</tbody>
 </table></div></section>
 <section aria-labelledby="h-faq"><h2 id="h-faq">자주 묻는 질문</h2>
