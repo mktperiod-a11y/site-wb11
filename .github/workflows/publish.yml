@@ -5,6 +5,7 @@ on:
     branches: [main]
   schedule:
     - cron: '23 0 * * 1'   # 매주 월요일 09:23 KST
+    - cron: '23 0 1 * *'   # 매달 1일 09:23 KST (월 표시 갱신)
   workflow_dispatch:
 
 permissions:
