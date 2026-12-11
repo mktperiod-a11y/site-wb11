@@ -174,7 +174,7 @@ const homeTitle = `웹하드 순위 ${M}월 | 편집부가 고른 P2P 사이트 
 const home = page({
   path: '/',
   title: homeTitle,
-  desc: `편집부가 웹하드 ${list.length}곳을 비교해 고른 ${M}월 순위입니다. 1위 ${top.name}을 비롯해 두 스토어 평점·설치 수·기기 지원을 함께 정리했습니다.`,
+  desc: `편집부가 웹하드 ${list.length}곳을 비교해 고른 ${M}월 순위입니다. 1위 ${top.name}${josa(top.name, '을', '를')} 비롯해 두 스토어 평점·설치 수·기기 지원을 함께 정리했습니다.`,
   ld: [{ '@context': 'https://schema.org', '@type': 'ItemList', name: homeTitle, dateModified: ref,
     itemListElement: list.map((v) => ({ '@type': 'ListItem', position: v.rank, name: v.name, url: `${BASE}/review/${v.id}/` })) },
   { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: homeFaq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }],
@@ -315,7 +315,7 @@ const files = { 'index.html': home, 'guide/index.html': guide, 'method/index.htm
 for (const v of list) files[`review/${v.id}/index.html`] = review(v);
 const sitemap = Object.keys(files);
 for (const v of list) files[`visit/${v.id}/index.html`] = goPage(v);
-files['404.html'] = page({ path: '/404.html', title: '페이지를 찾을 수 없습니다', desc: '요청한 페이지가 없습니다.', noindex: true, body: '<section class="hero"><h1>페이지를 찾을 수 없습니다</h1><p><a href="/">웹하드 순위로 가기</a></p></section>' });
+files['404.html'] = page({ path: '/404.html', title: '페이지를 찾을 수 없습니다', desc: '요청한 페이지가 없습니다.', noindex: true, body: '<section class="nf"><h1>페이지를 찾을 수 없습니다</h1><p>주소가 바뀌었거나 없는 페이지입니다.</p><p><a href="/">웹하드 순위로 가기 ›</a></p></section>' });
 for (const [f, html] of Object.entries(files)) {
   for (const b of BANNED) if (html.includes(b)) throw new Error(`${f}: 제외 업체 노출 (${b})`);
   const out = `${OUT}/${f}`;
