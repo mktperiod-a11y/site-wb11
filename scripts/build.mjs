@@ -57,7 +57,7 @@ const devTags = (d) => [['PC', d.pc], ['모바일웹', d.web], ['안드로이드
 const icon = (v, h = 40) => existsSync(`src/weblogo/${v.id}.png`)
   ? `<img class="wl" src="/weblogo/${v.id}.png" height="${h}" alt="${esc(v.name)}" loading="lazy">`
   : `<span class="wl ph">${esc(v.name)}</span>`;
-const go = (v, cls = 'go', label = '사이트 바로가기') => `<a class="${cls}" href="/go/${v.id}/" rel="nofollow sponsored" target="_blank">${label} ›</a>`;
+const go = (v, cls = 'go', label = '사이트 바로가기') => `<a class="${cls}" href="/visit/${v.id}/" rel="nofollow sponsored" target="_blank">${label} ›</a>`;
 
 function page({ path, title, desc, body, crumbs = [], ld = [], noindex = false, head = '' }) {
   const url = BASE + path;
@@ -314,7 +314,7 @@ await rm(OUT, { recursive: true, force: true });
 const files = { 'index.html': home, 'guide/index.html': guide, 'method/index.html': method, 'legal/index.html': legal };
 for (const v of list) files[`review/${v.id}/index.html`] = review(v);
 const sitemap = Object.keys(files);
-for (const v of list) files[`go/${v.id}/index.html`] = goPage(v);
+for (const v of list) files[`visit/${v.id}/index.html`] = goPage(v);
 files['404.html'] = page({ path: '/404.html', title: '페이지를 찾을 수 없습니다', desc: '요청한 페이지가 없습니다.', noindex: true, body: '<section class="hero"><h1>페이지를 찾을 수 없습니다</h1><p><a href="/">웹하드 순위로 가기</a></p></section>' });
 for (const [f, html] of Object.entries(files)) {
   for (const b of BANNED) if (html.includes(b)) throw new Error(`${f}: 제외 업체 노출 (${b})`);
@@ -324,6 +324,6 @@ for (const [f, html] of Object.entries(files)) {
 }
 await cp('src', OUT, { recursive: true });
 await writeFile(`${OUT}/sitemap.xml`, `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemap.map((f) => `<url><loc>${BASE}/${f.replace(/index\.html$/, '')}</loc><lastmod>${ref}</lastmod></url>`).join('\n')}\n</urlset>\n`);
-await writeFile(`${OUT}/robots.txt`, `${['GPTBot', 'CCBot', 'ClaudeBot', 'Google-Extended', 'Bytespider', 'PerplexityBot'].map((b) => `User-agent: ${b}\nDisallow: /\n`).join('\n')}\nUser-agent: *\nDisallow: ${ROOT}/go/\nSitemap: ${BASE}/sitemap.xml\n`);
+await writeFile(`${OUT}/robots.txt`, `${['GPTBot', 'CCBot', 'ClaudeBot', 'Google-Extended', 'Bytespider', 'PerplexityBot'].map((b) => `User-agent: ${b}\nDisallow: /\n`).join('\n')}\nUser-agent: *\nDisallow: ${ROOT}/visit/\nSitemap: ${BASE}/sitemap.xml\n`);
 await writeFile(`${OUT}/.nojekyll`, '');
 console.log(`페이지 ${Object.keys(files).length}개 → ${OUT}/ (${BASE})`);
