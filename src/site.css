@@ -192,3 +192,7 @@ thead th{background:#1c1c21}
 .row .go:hover{background:#f4f4f6;color:#111}
 .go.big::after{display:none}
 .hero .btn{color:#111;background:#fff}
+/* 1위 버튼 크기 줄이기, 배너와 간격 */
+.go.big{width:auto;min-height:50px;font-size:16px;padding:0 28px;border-radius:999px}
+.hero.home{margin-bottom:56px}
+@media (max-width:640px){.hero.home{margin-bottom:48px}.go.big{width:100%}}
