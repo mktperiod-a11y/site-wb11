@@ -232,3 +232,4 @@ a{color:#ffc2c5}a:hover{color:#fff}.pt{color:#ffa486}
 .champ>.cb{background:#27272a}
 .champ .go.big{background:#3f3f46;border-color:#52525b}.champ .go.big:hover{background:#52525b}
 .faq dd{color:#b4b4bd}
+@media (min-width:981px){.layout{grid-template-columns:300px minmax(0,1fr)}.layout>.side{order:-1}}
