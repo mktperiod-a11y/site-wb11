@@ -50,5 +50,23 @@
     "to": 12
    }
   ]
+ },
+ {
+  "date": "2026-12-14",
+  "shown": [
+   "kdisk",
+   "ondisk",
+   "yesfile",
+   "filesun",
+   "filejo",
+   "filebogo",
+   "filenori",
+   "ssadafile",
+   "filemong",
+   "bigfile",
+   "geniefile",
+   "filekuki"
+  ],
+  "changes": []
  }
 ]

@@ -1,5 +1,5 @@
 {
- "collectedAt": "2026-12-11",
+ "collectedAt": "2026-12-14",
  "source": "App Store 조회 API (KR)",
  "apps": {
   "ondisk": {
@@ -14,7 +14,7 @@
    "age": "4+",
    "seller": "NIWiZ Co., Ltd.",
    "ipad": true,
-   "collectedAt": "2026-12-11"
+   "collectedAt": "2026-12-14"
   },
   "kdisk": {
    "trackName": "케이디스크",
@@ -28,7 +28,7 @@
    "age": "4+",
    "seller": "NIWiZ Co., Ltd.",
    "ipad": true,
-   "collectedAt": "2026-12-11"
+   "collectedAt": "2026-12-14"
   },
   "filebogo": {
    "trackName": "파일보고",
@@ -42,12 +42,12 @@
    "age": "17+",
    "seller": "WINPEOPLE CO., LTD",
    "ipad": true,
-   "collectedAt": "2026-12-11"
+   "collectedAt": "2026-12-14"
   },
   "yesfile": {
    "trackName": "예스파일",
    "rating": 4.2,
-   "ratingCount": 5980,
+   "ratingCount": 5978,
    "version": "4.3.6",
    "updated": "2026-11-02",
    "released": "2012-11-19",
@@ -56,7 +56,7 @@
    "age": "17+",
    "seller": "M&T Co.,Ltd.",
    "ipad": true,
-   "collectedAt": "2026-12-11"
+   "collectedAt": "2026-12-14"
   },
   "filejo": {
    "trackName": "파일조(FileJo) - 최신영화/드라마/동영상/만화",
@@ -70,7 +70,7 @@
    "age": "12+",
    "seller": "JLS COMMUNICATION",
    "ipad": true,
-   "collectedAt": "2026-12-11"
+   "collectedAt": "2026-12-14"
   },
   "filemaru": {
    "trackName": "파일마루",
@@ -84,7 +84,7 @@
    "age": "4+",
    "seller": "Ju Soo Ha",
    "ipad": true,
-   "collectedAt": "2026-12-11"
+   "collectedAt": "2026-12-14"
   },
   "filecity": {
    "trackName": "파일시티",
@@ -98,7 +98,7 @@
    "age": "17+",
    "seller": "NT Works Co., Ltd.",
    "ipad": true,
-   "collectedAt": "2026-12-11"
+   "collectedAt": "2026-12-14"
   },
   "bigfile": {
    "trackName": "빅파일",
@@ -112,7 +112,7 @@
    "age": "12+",
    "seller": "BLUETREE CO. LTD",
    "ipad": true,
-   "collectedAt": "2026-12-11"
+   "collectedAt": "2026-12-14"
   }
  }
 }

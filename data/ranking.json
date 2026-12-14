@@ -1,5 +1,5 @@
 {
- "date": "2026-12-11",
+ "date": "2026-12-14",
  "show": 12,
  "pinned": [
   "kdisk",
@@ -27,7 +27,7 @@
   "wedisk"
  ],
  "scores": {
-  "ondisk": 95,
+  "ondisk": 91,
   "yesfile": 89,
   "filesun": 89,
   "kdisk": 83,
