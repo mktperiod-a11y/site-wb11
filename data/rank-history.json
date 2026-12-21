@@ -68,5 +68,39 @@
    "filekuki"
   ],
   "changes": []
+ },
+ {
+  "date": "2026-12-21",
+  "shown": [
+   "kdisk",
+   "ondisk",
+   "yesfile",
+   "filesun",
+   "filenori",
+   "filejo",
+   "filebogo",
+   "ssadafile",
+   "filemong",
+   "bigfile",
+   "geniefile",
+   "filekuki"
+  ],
+  "changes": [
+   {
+    "id": "filenori",
+    "from": 7,
+    "to": 5
+   },
+   {
+    "id": "filejo",
+    "from": 5,
+    "to": 6
+   },
+   {
+    "id": "filebogo",
+    "from": 6,
+    "to": 7
+   }
+  ]
  }
 ]

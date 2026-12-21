@@ -1,118 +1,118 @@
 {
- "collectedAt": "2026-12-14",
+ "collectedAt": "2026-12-21",
  "source": "Google Play 공개 페이지 (KR)",
  "apps": {
   "ondisk": {
-   "rating": 4.77,
-   "ratingCount": 15488,
+   "rating": 4.75,
+   "ratingCount": 15529,
    "installs": 500000,
    "updated": "2026-10-13",
-   "collectedAt": "2026-12-14"
+   "collectedAt": "2026-12-21"
   },
   "kdisk": {
    "rating": 4.88,
-   "ratingCount": 624,
+   "ratingCount": 636,
    "installs": 50000,
    "updated": "2026-10-12",
-   "collectedAt": "2026-12-14"
+   "collectedAt": "2026-12-21"
   },
   "filebogo": {
-   "rating": 3.52,
+   "rating": 3.51,
    "ratingCount": 4036,
    "installs": 100000,
    "updated": "2026-07-23",
-   "collectedAt": "2026-12-14"
+   "collectedAt": "2026-12-21"
   },
   "yesfile": {
-   "rating": 3.8,
-   "ratingCount": 1625,
+   "rating": 3.75,
+   "ratingCount": 1628,
    "installs": 500000,
-   "updated": "2026-11-04",
-   "collectedAt": "2026-12-14"
+   "updated": "2026-12-14",
+   "collectedAt": "2026-12-21"
   },
   "filenori": {
-   "rating": 4.26,
-   "ratingCount": 215,
-   "installs": 50000,
+   "rating": 4.23,
+   "ratingCount": 216,
+   "installs": 100000,
    "updated": "2026-11-22",
-   "collectedAt": "2026-12-14"
+   "collectedAt": "2026-12-21"
   },
   "filekuki": {
-   "rating": 4.57,
-   "ratingCount": 1216,
+   "rating": 4.61,
+   "ratingCount": 1224,
    "installs": 50000,
    "updated": "2025-12-07",
-   "collectedAt": "2026-12-14"
+   "collectedAt": "2026-12-21"
   },
   "filesun": {
    "rating": 4.74,
-   "ratingCount": 15224,
+   "ratingCount": 15251,
    "installs": 500000,
-   "updated": "2026-12-03",
-   "collectedAt": "2026-12-14"
+   "updated": "2026-12-14",
+   "collectedAt": "2026-12-21"
   },
   "filejo": {
-   "rating": 4.28,
-   "ratingCount": 457,
+   "rating": 4.25,
+   "ratingCount": 460,
    "installs": 100000,
    "updated": "2026-09-16",
-   "collectedAt": "2026-12-14"
+   "collectedAt": "2026-12-21"
   },
   "filemong": {
    "rating": 4.82,
-   "ratingCount": 5038,
+   "ratingCount": 5046,
    "installs": 100000,
    "updated": "2026-05-27",
-   "collectedAt": "2026-12-14"
+   "collectedAt": "2026-12-21"
   },
   "tple": {
-   "rating": 4.88,
-   "ratingCount": 1949,
+   "rating": 4.86,
+   "ratingCount": 1950,
    "installs": 100000,
    "updated": "2026-11-15",
-   "collectedAt": "2026-12-14"
+   "collectedAt": "2026-12-21"
   },
   "filemaru": {
    "rating": 2.44,
    "ratingCount": 752,
    "installs": 100000,
    "updated": "2025-12-29",
-   "collectedAt": "2026-12-14"
+   "collectedAt": "2026-12-21"
   },
   "ssadafile": {
-   "rating": 4.45,
-   "ratingCount": 2172,
+   "rating": 4.46,
+   "ratingCount": 2173,
    "installs": 100000,
    "updated": "2026-09-09",
-   "collectedAt": "2026-12-14"
+   "collectedAt": "2026-12-21"
   },
   "todisk": {
    "rating": 3.13,
    "ratingCount": 223,
    "installs": 50000,
    "updated": "2026-08-03",
-   "collectedAt": "2026-12-14"
+   "collectedAt": "2026-12-21"
   },
   "filestar": {
    "rating": 3.67,
    "ratingCount": 24,
    "installs": 10000,
-   "updated": "2026-09-09",
-   "collectedAt": "2026-12-14"
+   "updated": "2026-12-18",
+   "collectedAt": "2026-12-21"
   },
   "geniefile": {
-   "rating": 4.87,
+   "rating": 4.83,
    "ratingCount": 145,
    "installs": 5000,
    "updated": "2026-12-09",
-   "collectedAt": "2026-12-14"
+   "collectedAt": "2026-12-21"
   },
   "bigfile": {
-   "rating": 3.88,
-   "ratingCount": 82,
+   "rating": 3.84,
+   "ratingCount": 83,
    "installs": 50000,
    "updated": "2026-08-18",
-   "collectedAt": "2026-12-14"
+   "collectedAt": "2026-12-21"
   }
  }
 }
